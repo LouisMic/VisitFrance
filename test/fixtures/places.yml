@@ -1,0 +1,33 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  lat: 9.99
+  lng: 9.99
+  commune_insee: MyString
+  image_url: MyString
+  image_credit: MyString
+  wikidata_id: MyString
+  source: MyString
+  source_id: MyString
+  counts_in_progress: false
+  details: 
+  monuments_count: 1
+  owner_household: one
+
+two:
+  name: MyString
+  description: MyText
+  lat: 9.99
+  lng: 9.99
+  commune_insee: MyString
+  image_url: MyString
+  image_credit: MyString
+  wikidata_id: MyString
+  source: MyString
+  source_id: MyString
+  counts_in_progress: false
+  details: 
+  monuments_count: 1
+  owner_household: two
