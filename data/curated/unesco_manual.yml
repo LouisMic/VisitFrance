@@ -1,0 +1,22 @@
+# Composantes UNESCO que Wikidata ne permet pas de placer automatiquement
+- name: "Littoral de Chens-sur-Léman (sites palafittiques)"
+  bien: "Sites palafittiques préhistoriques autour des Alpes"
+  commune: "Chens-sur-Léman"
+  departement: "74"
+
+- name: "Cirque de Gavarnie (Pyrénées-Mont Perdu)"
+  bien: "Pyrénées - Mont Perdu"
+  commune: "Gavarnie-Gèdre"
+  departement: "65"
+
+- name: "Vichy"
+  bien: "Grandes villes d'eaux d'Europe"
+  commune: "Vichy"
+  departement: "03"
+  commune_place: true          # on enrichit la fiche de la ville (déjà sous-préfecture)
+
+- name: "Forts de la Hougue et de Tatihou"
+  bien: "Fortifications de Vauban"
+  commune: "Saint-Vaast-la-Hougue"
+  departement: "50"
+  existing_place: "Tatihou"    # monument déjà promu : on lui ajoute le label au lieu de créer un doublon

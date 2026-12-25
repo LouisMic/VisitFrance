@@ -1,5 +1,3 @@
-require_relative "../../seed_helpers"
-
 MUSEES_COLS = {
   id: "Identifiant", name: "Nom_officiel", city: "Ville", postal_code: "Code_postal",
   coords: "Coordonnees", atout: "Atout", histoire: "Histoire"

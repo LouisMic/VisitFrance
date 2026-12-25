@@ -1,5 +1,3 @@
-require_relative "../../seed_helpers"
-
 namespace :seed do
   desc "Départements, préfectures et sous-préfectures (fichiers COG INSEE)"
   task admin: :environment do

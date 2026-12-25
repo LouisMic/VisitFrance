@@ -42,6 +42,11 @@ module SeedHelpers
     end
   end
 
+  def insee_from_name(name, department_code)
+    target = simplify(name)
+    communes.values.find { |c| c["codeDepartement"] == department_code && simplify(c["nom"]) == target }&.dig("code")
+  end
+
   # Ancien code INSEE => code plus récent (fusions, communes déléguées, arrondissements de Paris, Lyon, Marseille)
   def insee_redirects
     @insee_redirects ||= begin

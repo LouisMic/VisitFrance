@@ -1,5 +1,3 @@
-require_relative "../../seed_helpers"
-
 MH_COLS = {
   ref:        "Reference",
   title:      "Titre_editorial_de_la_notice",
@@ -53,7 +51,7 @@ namespace :seed do
         end
 
         place.add_category!(cat)
-        Monument.where(commune_insee: insee).update_all(place_id: place.id)
+        Monument.where(commune_insee: insee, place_id: [nil, place.id]).update_all(place_id: place.id)
         Place.reset_counters(place.id, :monuments)
       end
 

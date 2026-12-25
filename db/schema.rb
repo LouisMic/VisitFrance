@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_150309) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_110656) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -48,9 +48,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_150309) do
     t.bigint "place_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "wikidata_id"
+    t.integer "sitelinks"
+    t.string "wikidata_label"
+    t.decimal "lat", precision: 9, scale: 6
+    t.decimal "lng", precision: 9, scale: 6
+    t.string "commons_file"
+    t.string "frwiki"
     t.index ["commune_insee"], name: "index_monuments_on_commune_insee"
     t.index ["merimee_ref"], name: "index_monuments_on_merimee_ref", unique: true
     t.index ["place_id"], name: "index_monuments_on_place_id"
+    t.index ["sitelinks"], name: "index_monuments_on_sitelinks"
+    t.index ["wikidata_id"], name: "index_monuments_on_wikidata_id"
   end
 
   create_table "place_categories", force: :cascade do |t|

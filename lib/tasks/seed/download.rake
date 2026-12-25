@@ -1,5 +1,3 @@
-require_relative "../../seed_helpers"
-
 DATASETS = {
   "mh.csv"      => "immeubles-proteges-au-titre-des-monuments-historiques-2",
   "musees.csv"  => "musees-de-france-base-museofile",
