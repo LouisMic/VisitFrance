@@ -1,5 +1,5 @@
-VPAH_LABELS = ["Ville d'art et d'histoire", "ville d'art et d'histoire",
-               "Pays d'art et d'histoire",  "pays d'art et d'histoire"].flat_map { |l| [l, l.tr("'", "’")] }
+VPAH_LABELS = [ "Ville d'art et d'histoire", "ville d'art et d'histoire",
+               "Pays d'art et d'histoire",  "pays d'art et d'histoire" ].flat_map { |l| [ l, l.tr("'", "’") ] }
 
 namespace :wikidata do
   # ============ Communes et musées : liaison, photo, article ============
@@ -306,5 +306,5 @@ namespace :wikidata do
   end
 
   desc "Lot Wikidata complet (seuil par défaut : 10 langues)"
-    task all: %w[monuments:fetch monuments:promote unesco unesco_manual vpah seed:mh:consolidate communes musees media]
+  task all: %w[monuments:fetch monuments:promote unesco unesco_manual seed:mh:consolidate communes musees media]
 end

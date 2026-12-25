@@ -12,11 +12,12 @@
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <%# tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -24,6 +25,22 @@
   </head>
 
   <body>
+    <header class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-white shadow relative z-[1100]">
+      <%= link_to "🗺️ Mes départements", root_path, class: "font-bold" %>
+      <% if current_profile %>
+        <div class="flex flex-wrap items-center gap-2">
+          <% current_household.profiles.order(:id).each do |p| %>
+            <%= button_to p.name, switch_profile_path(p), method: :patch,
+                  class: "px-3 py-1 rounded-full text-sm #{p == current_profile ? 'bg-blue-900 text-white' : 'bg-gray-100'}" %>
+          <% end %>
+          <%= link_to "+ Lieu", new_place_path, class: "px-3 py-1 rounded-full text-sm bg-gray-100" %>
+          <%= button_to "Déconnexion", session_path, method: :delete, class: "px-3 py-1 text-sm text-gray-500" %>
+        </div>
+      <% end %>
+    </header>
+    <% flash.each do |type, message| %>
+      <div class="px-4 py-2 text-sm <%= type == 'alert' ? 'bg-red-50 text-red-800' : 'bg-green-50 text-green-800' %>"><%= message %></div>
+    <% end %>
     <main class="container mx-auto mt-28 px-5 flex">
       <%= yield %>
     </main>

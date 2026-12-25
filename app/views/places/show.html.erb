@@ -1,0 +1,41 @@
+<%= turbo_frame_tag "place_popup" do %>
+  <div class="space-y-2 text-sm" data-place-status="<%= @status %>">
+    <% if @place.image_url.present? %>
+      <img src="<%= @place.image_url %>" alt="<%= @place.name %>" class="w-full h-36 object-cover rounded-lg">
+      <p class="text-[10px] text-gray-500"><%= @place.image_credit %></p>
+    <% end %>
+
+    <h3 class="text-base font-bold"><%= @place.name %></h3>
+    <p class="text-xs text-gray-600"><%= @place.categories.map(&:name).join(" · ") %></p>
+
+    <% if @place.details["unesco_bien"].present? %>
+      <p class="text-xs">UNESCO : <%= @place.details["unesco_bien"] %>
+        <% if @place.details["unesco_composante"] %>(composante <%= @place.details["unesco_composante"] %>)<% end %></p>
+    <% end %>
+
+    <% if @place.description.present? %>
+      <p><%= @place.description %></p>
+    <% end %>
+
+    <% if @place.monuments_count.to_i > 0 %>
+      <details class="text-xs">
+        <summary class="cursor-pointer"><%= @place.monuments_count %> monument(s) classé(s)</summary>
+        <ul class="list-disc pl-4"><% @place.monuments.order(:name).limit(40).each do |m| %><li><%= m.name %></li><% end %></ul>
+      </details>
+    <% end %>
+
+    <% if @own %>
+      <%= form_with model: @own, url: place_status_path(@place), method: :patch, class: "grid grid-cols-2 gap-2 pt-2" do |f| %>
+        <label class="text-xs">Statut
+          <%= f.select :status, PlaceStatus::STATUS_OPTIONS, {}, onchange: "this.form.requestSubmit()", class: "w-full border rounded-lg p-1" %>
+        </label>
+        <label class="text-xs">Priorité
+          <%= f.select :priority, PlaceStatus::PRIORITY_OPTIONS, {}, onchange: "this.form.requestSubmit()", class: "w-full border rounded-lg p-1" %>
+        </label>
+      <% end %>
+    <% else %>
+      <p class="pt-2">Statut famille : <strong><%= PlaceStatus::STATUS_LABELS[@status] %></strong></p>
+      <p class="text-xs text-gray-500">Pour modifier, choisis un profil individuel en haut de page.</p>
+    <% end %>
+  </div>
+<% end %>

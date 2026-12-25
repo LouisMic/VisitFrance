@@ -1,0 +1,16 @@
+<%# app/views/festivals/index.html.erb %>
+<%= turbo_frame_tag "department_tab" do %>
+  <% if @festivals.empty? %>
+    <p class="text-gray-500">Aucune fête référencée pour l'instant.</p>
+  <% end %>
+  <% @festivals.group_by(&:month).each do |month, fetes| %>
+    <h3 class="font-semibold mt-4">
+      <%= month ? t("date.month_names")[month].capitalize : "Date non précisée" %>
+    </h3>
+    <ul>
+      <% fetes.each do |f| %>
+        <li><%= f.name %> · <%= f.commune_name %> <span class="text-gray-500"><%= f.period %></span></li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

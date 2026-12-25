@@ -1,0 +1,29 @@
+<div class="relative">
+  <div data-controller="france-map"
+       data-france-map-progress-value="<%= @map_data.to_json %>"
+       data-france-map-colors-value="<%= Progress::COLORS.to_json %>"
+       class="w-full h-[75vh] md:h-[calc(100vh-4rem)] bg-sky-50"></div>
+
+  <div class="absolute bottom-4 left-4 z-[1000] bg-white/95 rounded-xl shadow p-3 text-xs space-y-1">
+    <p class="font-semibold">Progression · <%= current_profile.name %></p>
+    <% Progress::COLORS.each_with_index do |c, i| %>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-4 h-4 rounded border border-gray-300" style="background: <%= c[:bg] %>"></span>
+        <%= i * 20 %>–<%= (i + 1) * 20 %> %
+      </div>
+    <% end %>
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-4 h-4 rounded border border-gray-300" style="background: <%= Progress::NO_DATA[:bg] %>"></span>
+      Aucun lieu
+    </div>
+  </div>
+</div>
+
+<details class="p-4">
+  <summary class="cursor-pointer font-semibold">Liste des départements (y compris outre-mer)</summary>
+  <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-1 mt-2 text-sm">
+    <% @departments.each do |d| %>
+      <li><%= link_to "#{d.code} · #{d.name}", department_path(d), class: "underline" %> : <%= progress_label(@progress[d.id]) %></li>
+    <% end %>
+  </ul>
+</details>

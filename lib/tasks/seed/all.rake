@@ -1,6 +1,6 @@
 namespace :seed do
   desc "Lance tout le seeding dans le bon ordre"
-  task all: %w[admin musees jardins mh:import mh:consolidate]
+  task all: %w[admin musees jardins mh:import curated_all mh:consolidate specialites fetes]
   # Plus tard : vpah, pbvf, pcc s'inséreront AVANT mh:consolidate
 
   desc "Vide les lieux importés (garde départements et catégories)"

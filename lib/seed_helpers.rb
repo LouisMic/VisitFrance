@@ -7,6 +7,7 @@ module SeedHelpers
   module_function
 
   RAW = Rails.root.join("data/raw")
+  CURATED = Rails.root.join("data/curated")
 
   # ---------- Fichiers ----------
 
@@ -20,11 +21,19 @@ module SeedHelpers
   end
 
   # Lit un CSV en détectant automatiquement le séparateur (; , | ou tabulation)
-  def csv(file, &block)
-    path = RAW.join(file)
+  def csv(file, dir: RAW, &block)
+    path = dir.join(file)
     header = File.open(path, "r:bom|utf-8", &:gets).to_s
     sep = [";", ",", "|", "\t"].max_by { |s| header.count(s) }
     CSV.foreach(path, headers: true, col_sep: sep, encoding: "bom|utf-8", liberal_parsing: true, &block)
+  end
+
+  # "1" => "01", "2a" => "2A", "Dordogne" => "24"
+  def normalize_department(raw)
+    code = raw.to_s.strip.upcase
+    return code.rjust(2, "0") if code.match?(/\A\d\z/)
+    return code if code.match?(/\A(\d{2,3}|2A|2B)\z/)
+    Department.find_by("LOWER(name) = ?", raw.to_s.strip.downcase)&.code || code
   end
 
   # ---------- Communes ----------

@@ -1,0 +1,7 @@
+/* Tailwind redimensionne les images, ce qui casse les tuiles de la carte */
+.leaflet-container img { max-width: none !important; max-height: none !important; }
+.leaflet-container { font-family: inherit; }
+
+/* Numéros des départements, posés directement sur la carte */
+.dept-label { background: transparent; border: 0; box-shadow: none; padding: 0; font: 600 11px/1 system-ui, sans-serif; }
+.dept-label::before { display: none; }

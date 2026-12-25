@@ -1,0 +1,38 @@
+<div class="max-w-lg mx-auto p-4">
+  <h1 class="text-xl font-bold mb-4">Ajouter un lieu</h1>
+  <%= form_with scope: :place, url: places_path, class: "space-y-3" do |f| %>
+    <div>
+      <%= f.label :name, "Nom", class: "block text-sm" %>
+      <%= f.text_field :name, required: true, value: params.dig(:place, :name), class: "w-full border rounded-lg p-2" %>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div>
+        <%= f.label :category_id, "Type existant", class: "block text-sm" %>
+        <%= f.collection_select :category_id, @categories, :id, :name, { include_blank: true }, class: "w-full border rounded-lg p-2" %>
+      </div>
+      <div>
+        <%= f.label :new_category, "…ou nouveau type", class: "block text-sm" %>
+        <%= f.text_field :new_category, placeholder: "ex. Stade de L1", class: "w-full border rounded-lg p-2" %>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div>
+        <%= f.label :commune, "Commune", class: "block text-sm" %>
+        <%= f.text_field :commune, required: true, value: params.dig(:place, :commune), class: "w-full border rounded-lg p-2" %>
+      </div>
+      <div>
+        <%= f.label :department_code, "Département", class: "block text-sm" %>
+        <%= f.select :department_code, Department.order(:code).map { |d| ["#{d.code} · #{d.name}", d.code] },
+              { selected: params.dig(:place, :department_code) }, class: "w-full border rounded-lg p-2" %>
+      </div>
+    </div>
+    <div>
+      <%= f.label :description, "Description", class: "block text-sm" %>
+      <%= f.text_area :description, rows: 3, class: "w-full border rounded-lg p-2" %>
+    </div>
+    <% if Current.user.admin? %>
+      <label class="flex items-center gap-2 text-sm"><%= f.check_box :global %> Ajouter à la base commune (visible par tous)</label>
+    <% end %>
+    <%= f.submit "Ajouter", class: "px-5 py-2 rounded-full bg-blue-900 text-white cursor-pointer" %>
+  <% end %>
+</div>
